@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SLB ABCD BUDI UTAMA</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&amp;family=Source+Sans+3:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+tailwind.config={theme:{extend:{colors:{primary:'#1e88e5',primaryLight:'#64b5f6',accent:'#f9a825',accentLight:'#fdd835',dark:'#1a237e',surface:'#f8fafc'}}}}
+</script>
+  <style>
+html,body{height:100%;margin:0;font-family:'Source Sans 3',sans-serif}
+.font-display{font-family:'Playfair Display',serif}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.animate-fadeUp{animation:fadeUp .8s ease forwards}
+.animate-fadeIn{animation:fadeIn .6s ease forwards}
+.delay-1{animation-delay:.2s;opacity:0}
+.delay-2{animation-delay:.4s;opacity:0}
+.delay-3{animation-delay:.6s;opacity:0}
+.card-hover{transition:all .3s ease}
+.card-hover:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(30,136,229,.15)}
+.nav-link{position:relative}
+.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:#f9a825;transition:width .3s}
+.nav-link:hover::after{width:100%}
+.sidebar-item{transition:all .2s}
+.sidebar-item:hover,.sidebar-item.active{background:rgba(255,255,255,.15);border-radius:8px}
+.toast{position:fixed;top:20px;right:20px;padding:12px 24px;border-radius:8px;color:#fff;z-index:9999;animation:fadeIn .3s}
+.toast-success{background:#43a047}
+.toast-error{background:#e53935}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:9998}
+</style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full bg-white overflow-auto">
+  <div id="app" class="h-full w-full"><!-- BERANDA PAGE -->
+   <div id="page-beranda" class="w-full"><!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm shadow-sm z-50">
+     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3"><img src="foto/300049852_392200129707724_2990675315702296727_n.jpg" alt="Logo SLB" class="w-12 h-12 rounded-full bg-primary/10 object-cover" onerror="this.style.background='linear-gradient(135deg,#1e88e5,#1a237e)';this.alt='Tambahkan Gambar';">
+       <div>
+        <h1 class="text-lg font-bold text-dark font-display leading-tight">SLB ABCD BUDI UTAMA</h1>
+        <p class="text-xs text-gray-500">Sekolah Luar Biasa</p>
+       </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-6"><a onclick="showPage('beranda')" class="nav-link text-sm font-medium text-gray-700 cursor-pointer">Beranda</a> <a onclick="showPage('profil')" class="nav-link text-sm font-medium text-gray-700 cursor-pointer">Profil</a> <a onclick="showPage('kontak')" class="nav-link text-sm font-medium text-gray-700 cursor-pointer">Kontak</a> <a onclick="showPage('login')" class="px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary/90 transition cursor-pointer">Login</a>
+      </nav><button onclick="toggleMobile()" class="md:hidden p-2"><i data-lucide="menu" class="w-6 h-6 text-gray-700"></i></button>
+     </div><!-- Mobile Menu -->
+     <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-4 py-4 space-y-3"><a onclick="showPage('beranda');toggleMobile()" class="block text-sm font-medium text-gray-700 py-2 cursor-pointer">Beranda</a> <a onclick="showPage('profil');toggleMobile()" class="block text-sm font-medium text-gray-700 py-2 cursor-pointer">Profil</a> <a onclick="showPage('kontak');toggleMobile()" class="block text-sm font-medium text-gray-700 py-2 cursor-pointer">Kontak</a> <a onclick="showPage('login');toggleMobile()" class="block text-sm font-medium text-primary py-2 cursor-pointer">Login</a>
+     </div>
+    </header><!-- Hero Section -->
+    <section class="relative w-full pt-20" style="min-height:500px">
+     <div class="absolute inset-0 mt-20"><img src="foto/p1.png" alt="Hero SLB" class="w-full h-full object-cover" onerror="this.style.background='linear-gradient(135deg,#1e88e5 0%,#1a237e 100%)';this.alt='Tambahkan Gambar';" loading="lazy">
+      <div class="absolute inset-0 bg-gradient-to-r from-dark/80 to-primary/60"></div>
+     </div>
+     <div class="relative max-w-7xl mx-auto px-4 py-32 md:py-40 text-white">
+      <h2 class="font-display text-3xl md:text-5xl lg:text-6xl font-bold animate-fadeUp">SLB ABCD BUDI UTAMA</h2>
+      <p class="mt-4 text-base md:text-xl max-w-2xl opacity-90 delay-1 animate-fadeUp">Unggul dalam Prestasi, Teguh Berbudaya, Berkarakter dan Berakhlak Mulia</p>
+      <div class="mt-8 flex flex-wrap gap-4 delay-2 animate-fadeUp"><a onclick="showPage('profil')" class="px-6 py-3 bg-accent text-dark font-semibold rounded-lg hover:bg-accentLight transition cursor-pointer">Profil Sekolah</a> <a onclick="showPage('kontak')" class="px-6 py-3 border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition cursor-pointer">Hubungi Kami</a>
+      </div>
+     </div>
+    </section><!-- Profil Singkat -->
+    <section id="section-profil" class="w-full py-20 bg-surface">
+     <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-12">
+       <h3 class="font-display text-3xl font-bold text-dark">Profil Sekolah</h3>
+       <div class="mt-2 w-16 h-1 bg-accent mx-auto rounded"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8"><!-- Visi Misi -->
+       <div class="bg-white rounded-2xl p-8 shadow-lg card-hover">
+        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+         <i data-lucide="target" class="w-6 h-6 text-primary"></i>
+        </div>
+        <h4 class="text-xl font-bold text-dark mb-3">Visi &amp; Misi</h4>
+        <p class="text-gray-600 text-sm leading-relaxed"><strong>Visi:</strong> Mewujudkan peserta didik berkebutuhan khusus yang mandiri, berprestasi, berkarakter, dan berakhlak mulia.</p>
+        <p class="text-gray-600 text-sm leading-relaxed mt-2"><strong>Misi:</strong> Memberikan layanan pendidikan yang bermutu, mengembangkan potensi peserta didik secara optimal, serta membangun karakter yang kuat berdasarkan nilai-nilai budaya bangsa.</p>
+       </div><!-- Tujuan -->
+       <div class="bg-white rounded-2xl p-8 shadow-lg card-hover">
+        <div class="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center mb-4">
+         <i data-lucide="flag" class="w-6 h-6 text-accent"></i>
+        </div>
+        <h4 class="text-xl font-bold text-dark mb-3">Tujuan Sekolah</h4>
+        <p class="text-gray-600 text-sm leading-relaxed">Menghasilkan lulusan yang memiliki kemandirian, keterampilan hidup, serta mampu berpartisipasi aktif di masyarakat dengan penuh percaya diri dan bermartabat.</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Keunggulan -->
+    <section class="w-full py-20 bg-white">
+     <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-12">
+       <h3 class="font-display text-3xl font-bold text-dark">Keunggulan Sekolah</h3>
+       <div class="mt-2 w-16 h-1 bg-accent mx-auto rounded"></div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+       <div class="bg-gradient-to-br from-primary/5 to-primaryLight/10 rounded-2xl p-8 text-center card-hover border border-primary/10">
+        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+         <i data-lucide="shield-check" class="w-8 h-8 text-primary"></i>
+        </div>
+        <h4 class="text-lg font-bold text-dark mb-2">Lingkungan Aman &amp; Nyaman</h4>
+        <p class="text-gray-600 text-sm">Fasilitas lengkap dengan lingkungan yang aman, ramah, dan mendukung proses belajar peserta didik.</p>
+       </div>
+       <div class="bg-gradient-to-br from-accent/5 to-accentLight/10 rounded-2xl p-8 text-center card-hover border border-accent/10">
+        <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
+         <i data-lucide="palette" class="w-8 h-8 text-accent"></i>
+        </div>
+        <h4 class="text-lg font-bold text-dark mb-2">Ekstrakurikuler Aktif</h4>
+        <p class="text-gray-600 text-sm">Beragam kegiatan ekstrakurikuler yang mengembangkan bakat, minat, dan kreativitas siswa.</p>
+       </div>
+       <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 text-center card-hover border border-green-100">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+         <i data-lucide="trophy" class="w-8 h-8 text-green-600"></i>
+        </div>
+        <h4 class="text-lg font-bold text-dark mb-2">Prestasi Akademik &amp; Non-Akademik</h4>
+        <p class="text-gray-600 text-sm">Meraih berbagai prestasi di tingkat kabupaten, provinsi, dan nasional.</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Footer -->
+    <footer class="w-full bg-dark text-white py-12">
+     <div class="max-w-7xl mx-auto px-4">
+      <div class="grid md:grid-cols-3 gap-8">
+       <div>
+        <h4 class="font-display text-lg font-bold mb-3">SLB ABCD BUDI UTAMA</h4>
+        <p class="text-sm text-blue-200 leading-relaxed">Unggul dalam Prestasi, Teguh Berbudaya, Berkarakter dan Berakhlak Mulia</p><!-- Simple school building SVG -->
+        <svg class="mt-4 w-32 h-20" viewbox="0 0 120 70" fill="none">
+         <rect x="10" y="30" width="100" height="40" fill="#64b5f6" rx="2" /><rect x="35" y="10" width="50" height="60" fill="#1e88e5" rx="2" /><polygon points="60,0 35,15 85,15" fill="#f9a825" /><rect x="50" y="40" width="20" height="30" fill="#fff" rx="1" /><rect x="15" y="40" width="12" height="12" fill="#fff" rx="1" /><rect x="93" y="40" width="12" height="12" fill="#fff" rx="1" />
+        </svg>
+       </div>
+       <div>
+        <h4 class="font-semibold mb-3">Kontak</h4>
+        <p class="text-sm text-blue-200"><i data-lucide="map-pin" class="w-4 h-4 inline mr-1"></i>Jl. Raya Warungkandang, Plered, Purwakarta</p>
+        <p class="text-sm text-blue-200 mt-2"><i data-lucide="phone" class="w-4 h-4 inline mr-1"></i>0264-8280467</p>
+        <p class="text-sm text-blue-200 mt-2"><i data-lucide="mail" class="w-4 h-4 inline mr-1"></i>slbbudiutama56@yahoo.com</p>
+       </div>
+       <div>
+        <h4 class="font-semibold mb-3">Media Sosial</h4>
+        <div class="flex gap-3"><a class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition cursor-pointer"><i data-lucide="facebook" class="w-5 h-5"></i></a> <a class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition cursor-pointer"><i data-lucide="instagram" class="w-5 h-5"></i></a> <a class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition cursor-pointer"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+        </div>
+       </div>
+      </div>
+      <div class="border-t border-white/10 mt-8 pt-6 text-center text-sm text-blue-200">
+       Copyright © 2024 SLB ABCD Budi Utama. All rights reserved.
+      </div>
+     </div>
+    </footer>
+   </div><!-- PROFIL PAGE -->
+   <div id="page-profil" class="w-full hidden pt-20">
+    <div class="max-w-5xl mx-auto px-4 py-12"><button onclick="showPage('beranda')" class="flex items-center gap-2 text-primary mb-6 hover:underline cursor-pointer"><i data-lucide="arrow-left" class="w-4 h-4"></i>Kembali</button>
+     <h2 class="font-display text-3xl font-bold text-dark mb-8">Profil SLB ABCD BUDI UTAMA</h2>
+     <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+      <h3 class="text-xl font-bold text-dark mb-4">Tentang Kami</h3>
+      <p class="text-gray-600 leading-relaxed">SLB ABCD BUDI UTAMA adalah sekolah luar biasa yang berkomitmen memberikan pendidikan berkualitas bagi anak-anak berkebutuhan khusus. Dengan tenaga pengajar profesional dan fasilitas yang memadai, kami bertekad mengembangkan potensi setiap peserta didik secara optimal.</p>
+     </div>
+     <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-primary/5 rounded-2xl p-6 border border-primary/10">
+       <h4 class="font-bold text-dark mb-3">Visi</h4>
+       <p class="text-gray-600 text-sm">Mewujudkan peserta didik berkebutuhan khusus yang mandiri, berprestasi, berkarakter, dan berakhlak mulia.</p>
+      </div>
+      <div class="bg-accent/5 rounded-2xl p-6 border border-accent/10">
+       <h4 class="font-bold text-dark mb-3">Misi</h4>
+       <ul class="text-gray-600 text-sm space-y-1 list-disc list-inside">
+        <li>Memberikan layanan pendidikan bermutu</li>
+        <li>Mengembangkan potensi peserta didik secara optimal</li>
+        <li>Membangun karakter berdasarkan nilai budaya bangsa</li>
+        <li>Menjalin kerjasama dengan masyarakat dan dunia usaha</li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </div><!-- KONTAK PAGE -->
+   <div id="page-kontak" class="w-full hidden pt-20">
+    <div class="max-w-5xl mx-auto px-4 py-12"><button onclick="showPage('beranda')" class="flex items-center gap-2 text-primary mb-6 hover:underline cursor-pointer"><i data-lucide="arrow-left" class="w-4 h-4"></i>Kembali</button>
+     <h2 class="font-display text-3xl font-bold text-dark mb-8">Kontak Kami</h2>
+     <div class="grid md:grid-cols-2 gap-8">
+      <div class="bg-white rounded-2xl shadow-lg p-8">
+       <h3 class="text-xl font-bold text-dark mb-4">Informasi Kontak</h3>
+       <div class="space-y-4">
+        <div class="flex items-start gap-3">
+         <i data-lucide="map-pin" class="w-5 h-5 text-primary mt-1"></i>
+         <p class="text-gray-600 text-sm">993P+RJF, Jl. Raya Warungkandang, Plered, Kec. Plered, Kabupaten Purwakarta, Jawa Barat 41162</p>
+        </div>
+        <div class="flex items-center gap-3">
+         <i data-lucide="phone" class="w-5 h-5 text-primary"></i>
+         <p class="text-gray-600 text-sm">0264-8280467</p>
+        </div>
+        <div class="flex items-center gap-3">
+         <i data-lucide="mail" class="w-5 h-5 text-primary"></i>
+         <p class="text-gray-600 text-sm">slbbudiutama56@yahoo.com</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-primary/5 rounded-2xl p-8 border border-primary/10">
+       <h3 class="text-xl font-bold text-dark mb-4">Jam Operasional</h3>
+       <div class="space-y-2 text-sm text-gray-600">
+        <p>Senin - Jumat: 07.00 - 14.00 WIB</p>
+        <p>Sabtu-Minggu &amp; Hari Libur: Tutup</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- LOGIN PAGE -->
+   <div id="page-login" class="w-full hidden pt-20">
+    <div class="max-w-md mx-auto px-4 py-12"><button onclick="showPage('beranda')" class="flex items-center gap-2 text-primary mb-6 hover:underline cursor-pointer"><i data-lucide="arrow-left" class="w-4 h-4"></i>Kembali</button>
+     <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+      <div class="text-center mb-6">
+       <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="log-in" class="w-8 h-8 text-primary"></i>
+       </div>
+       <h2 class="font-display text-2xl font-bold text-dark">Login</h2>
+       <p class="text-sm text-gray-500 mt-1">Masuk ke sistem akademik</p>
+      </div>
+      <form id="login-form" onsubmit="handleLogin(event)">
+       <div class="mb-4"><label for="login-user" class="block text-sm font-medium text-gray-700 mb-1">Username</label> <input type="text" id="login-user" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition" placeholder="Masukkan username" required>
+       </div>
+       <div class="mb-6"><label for="login-pin" class="block text-sm font-medium text-gray-700 mb-1">Kode PIN</label> <input type="password" id="login-pin" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition" placeholder="Masukkan PIN" required>
+       </div><button type="submit" class="w-full py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition">Masuk</button>
+      </form>
+      <div id="login-error" class="hidden mt-4 p-3 bg-red-50 text-red-600 text-sm rounded-lg text-center"></div>
+     </div>
+    </div>
+   </div><!-- ADMIN DASHBOARD -->
+   <div id="page-admin" class="w-full hidden h-full">
+    <div class="flex h-full"><!-- Sidebar -->
+     <aside class="w-64 bg-dark text-white flex-shrink-0 overflow-y-auto hidden md:block">
+      <div class="p-5 border-b border-white/10">
+       <h3 class="font-display font-bold text-lg">Admin Panel</h3>
+       <p class="text-xs text-blue-200 mt-1">SLB ABCD Budi Utama</p>
+      </div>
+      <nav class="p-4 space-y-1"><a onclick="showAdminTab('dashboard')" class="sidebar-item active flex items-center gap-3 px-4 py-3 text-sm cursor-pointer" data-tab="dashboard"><i data-lucide="layout-dashboard" class="w-4 h-4"></i>Dashboard</a> <a onclick="showAdminTab('siswa')" class="sidebar-item flex items-center gap-3 px-4 py-3 text-sm cursor-pointer" data-tab="siswa"><i data-lucide="users" class="w-4 h-4"></i>Data Siswa</a> <a onclick="showAdminTab('guru')" class="sidebar-item flex items-center gap-3 px-4 py-3 text-sm cursor-pointer" data-tab="guru"><i data-lucide="user-check" class="w-4 h-4"></i>Data Guru</a> <a onclick="showAdminTab('nilai')" class="sidebar-item flex items-center gap-3 px-4 py-3 text-sm cursor-pointer" data-tab="nilai"><i data-lucide="file-text" class="w-4 h-4"></i>Nilai Siswa</a> <a onclick="showAdminTab('kelulusan')" class="sidebar-item flex items-center gap-3 px-4 py-3 text-sm cursor-pointer" data-tab="kelulusan"><i data-lucide="award" class="w-4 h-4"></i>Kelulusan</a> <a onclick="showAdminTab('akun-siswa')" class="sidebar-item flex items-center gap-3 px-4 py-3 text-sm cursor-pointer" data-tab="akun-siswa"><i data-lucide="key" class="w-4 h-4"></i>Buat Akun Siswa</a> <a onclick="showAdminTab('unduh')" class="sidebar-item flex items-center gap-3 px-4 py-3 text-sm cursor-pointer" data-tab="unduh"><i data-lucide="download" class="w-4 h-4"></i>Unduh Data</a> <a onclick="handleLogout()" class="sidebar-item flex items-center gap-3 px-4 py-3 text-sm cursor-pointer text-red-300"><i data-lucide="log-out" class="w-4 h-4"></i>Logout</a>
+      </nav>
+     </aside><!-- Mobile admin nav -->
+     <div id="admin-mobile-nav" class="md:hidden fixed bottom-0 left-0 right-0 bg-dark text-white z-40 flex overflow-x-auto"><a onclick="showAdminTab('dashboard')" class="flex-shrink-0 p-3 text-xs text-center flex flex-col items-center"><i data-lucide="layout-dashboard" class="w-5 h-5"></i>Home</a> <a onclick="showAdminTab('siswa')" class="flex-shrink-0 p-3 text-xs text-center flex flex-col items-center"><i data-lucide="users" class="w-5 h-5"></i>Siswa</a> <a onclick="showAdminTab('guru')" class="flex-shrink-0 p-3 text-xs text-center flex flex-col items-center"><i data-lucide="user-check" class="w-5 h-5"></i>Guru</a> <a onclick="showAdminTab('nilai')" class="flex-shrink-0 p-3 text-xs text-center flex flex-col items-center"><i data-lucide="file-text" class="w-5 h-5"></i>Nilai</a> <a onclick="showAdminTab('kelulusan')" class="flex-shrink-0 p-3 text-xs text-center flex flex-col items-center"><i data-lucide="award" class="w-5 h-5"></i>Lulus</a> <a onclick="showAdminTab('akun-siswa')" class="flex-shrink-0 p-3 text-xs text-center flex flex-col items-center"><i data-lucide="key" class="w-5 h-5"></i>Akun</a> <a onclick="handleLogout()" class="flex-shrink-0 p-3 text-xs text-center flex flex-col items-center text-red-300"><i data-lucide="log-out" class="w-5 h-5"></i>Keluar</a>
+     </div><!-- Main Content -->
+     <main class="flex-1 overflow-y-auto bg-gray-50 p-4 md:p-8 pb-20 md:pb-8"><!-- Dashboard Tab -->
+      <div id="tab-dashboard" class="admin-tab">
+       <h2 class="text-2xl font-bold text-dark mb-6">Dashboard</h2>
+       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+         <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+           <i data-lucide="users" class="w-5 h-5 text-primary"></i>
+          </div>
+          <div>
+           <p class="text-xs text-gray-500">Jumlah Siswa</p>
+           <p id="stat-siswa" class="text-xl font-bold text-dark">0</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+         <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+           <i data-lucide="user-check" class="w-5 h-5 text-green-600"></i>
+          </div>
+          <div>
+           <p class="text-xs text-gray-500">Jumlah Guru</p>
+           <p id="stat-guru" class="text-xl font-bold text-dark">0</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+         <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
+           <i data-lucide="file-text" class="w-5 h-5 text-accent"></i>
+          </div>
+          <div>
+           <p class="text-xs text-gray-500">Nilai Ujian</p>
+           <p id="stat-nilai" class="text-xl font-bold text-dark">0</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+         <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+           <i data-lucide="award" class="w-5 h-5 text-purple-600"></i>
+          </div>
+          <div>
+           <p class="text-xs text-gray-500">Siswa Lulus</p>
+           <p id="stat-lulus" class="text-xl font-bold text-dark">0</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Siswa Tab -->
+      <div id="tab-siswa" class="admin-tab hidden">
+       <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <h2 class="text-2xl font-bold text-dark">Data Siswa</h2>
+        <div class="flex gap-2"><input type="text" id="search-siswa" oninput="renderSiswa()" placeholder="Cari siswa..." class="px-4 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-primary/30 outline-none"> <button onclick="showModal('modal-siswa')" class="px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary/90 flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i>Tambah Siswa</button>
+        </div>
+       </div>
+       <div id="list-siswa" class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-x-auto">
+        <table class="w-full text-sm">
+         <thead class="bg-gray-50">
+          <tr>
+           <th class="px-4 py-3 text-left">Foto</th>
+           <th class="px-4 py-3 text-left">Nama</th>
+           <th class="px-4 py-3 text-left">JK</th>
+           <th class="px-4 py-3 text-left">Jenjang</th>
+           <th class="px-4 py-3 text-left">Kelas</th>
+           <th class="px-4 py-3 text-left">NIS</th>
+           <th class="px-4 py-3 text-left">NISN</th>
+           <th class="px-4 py-3 text-left">Aksi</th>
+          </tr>
+         </thead>
+         <tbody id="tbody-siswa"></tbody>
+        </table>
+       </div>
+      </div><!-- Guru Tab -->
+      <div id="tab-guru" class="admin-tab hidden">
+       <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-dark">Data Guru</h2><button onclick="showModal('modal-guru')" class="px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary/90 flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i>Tambah Guru</button>
+       </div>
+       <div id="list-guru" class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-x-auto">
+        <table class="w-full text-sm">
+         <thead class="bg-gray-50">
+          <tr>
+           <th class="px-4 py-3 text-left">Nama</th>
+           <th class="px-4 py-3 text-left">Mata Pelajaran</th>
+           <th class="px-4 py-3 text-left">Aksi</th>
+          </tr>
+         </thead>
+         <tbody id="tbody-guru"></tbody>
+        </table>
+       </div>
+      </div><!-- Nilai Tab -->
+      <div id="tab-nilai" class="admin-tab hidden">
+       <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-dark">Nilai Siswa</h2><button onclick="showModal('modal-nilai')" class="px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary/90 flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i>Tambah Nilai</button>
+       </div>
+       <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-x-auto">
+        <table class="w-full text-sm">
+         <thead class="bg-gray-50">
+          <tr>
+           <th class="px-4 py-3 text-left">Nama</th>
+           <th class="px-4 py-3 text-left">Mapel</th>
+           <th class="px-4 py-3 text-left">Kelas</th>
+           <th class="px-4 py-3 text-left">NISN</th>
+           <th class="px-4 py-3 text-left">Nilai</th>
+           <th class="px-4 py-3 text-left">Aksi</th>
+          </tr>
+         </thead>
+         <tbody id="tbody-nilai"></tbody>
+        </table>
+       </div>
+      </div><!-- Kelulusan Tab -->
+      <div id="tab-kelulusan" class="admin-tab hidden">
+       <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-dark">Kelulusan Siswa</h2><button onclick="showModal('modal-kelulusan')" class="px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary/90 flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i>Tambah Data</button>
+       </div>
+       <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-x-auto">
+        <table class="w-full text-sm">
+         <thead class="bg-gray-50">
+          <tr>
+           <th class="px-4 py-3 text-left">Foto</th>
+           <th class="px-4 py-3 text-left">Nama</th>
+           <th class="px-4 py-3 text-left">JK</th>
+           <th class="px-4 py-3 text-left">Jenjang</th>
+           <th class="px-4 py-3 text-left">Kekhususan</th>
+           <th class="px-4 py-3 text-left">NIS</th>
+           <th class="px-4 py-3 text-left">NISN</th>
+           <th class="px-4 py-3 text-left">Status</th>
+           <th class="px-4 py-3 text-left">Aksi</th>
+          </tr>
+         </thead>
+         <tbody id="tbody-kelulusan"></tbody>
+        </table>
+       </div>
+      </div><!-- Akun Siswa Tab -->
+      <div id="tab-akun-siswa" class="admin-tab hidden">
+       <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-dark">Buat Akun Siswa</h2><button onclick="showModal('modal-akun')" class="px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary/90 flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i>Buat Akun</button>
+       </div>
+       <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-x-auto">
+        <table class="w-full text-sm">
+         <thead class="bg-gray-50">
+          <tr>
+           <th class="px-4 py-3 text-left">Nama</th>
+           <th class="px-4 py-3 text-left">Username</th>
+           <th class="px-4 py-3 text-left">PIN</th>
+           <th class="px-4 py-3 text-left">Aksi</th>
+          </tr>
+         </thead>
+         <tbody id="tbody-akun"></tbody>
+        </table>
+       </div>
+      </div><!-- Unduh Tab -->
+      <div id="tab-unduh" class="admin-tab hidden">
+       <h2 class="text-2xl font-bold text-dark mb-6">Unduh Data (PDF)</h2>
+       <div class="grid md:grid-cols-2 gap-4"><button onclick="downloadPDF('siswa')" class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:border-primary/30 transition text-left">
+         <div class="flex items-center gap-3">
+          <i data-lucide="users" class="w-6 h-6 text-primary"></i>
+          <div>
+           <p class="font-semibold text-dark">Data Siswa</p>
+           <p class="text-xs text-gray-500">Unduh biodata &amp; jumlah siswa</p>
+          </div>
+         </div></button> <button onclick="downloadPDF('guru')" class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:border-primary/30 transition text-left">
+         <div class="flex items-center gap-3">
+          <i data-lucide="user-check" class="w-6 h-6 text-green-600"></i>
+          <div>
+           <p class="font-semibold text-dark">Data Guru</p>
+           <p class="text-xs text-gray-500">Unduh jumlah guru</p>
+          </div>
+         </div></button> <button onclick="downloadPDF('nilai')" class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:border-primary/30 transition text-left">
+         <div class="flex items-center gap-3">
+          <i data-lucide="file-text" class="w-6 h-6 text-accent"></i>
+          <div>
+           <p class="font-semibold text-dark">Nilai Siswa</p>
+           <p class="text-xs text-gray-500">Unduh nilai ujian</p>
+          </div>
+         </div></button> <button onclick="downloadPDF('kelulusan')" class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:border-primary/30 transition text-left">
+         <div class="flex items-center gap-3">
+          <i data-lucide="award" class="w-6 h-6 text-purple-600"></i>
+          <div>
+           <p class="font-semibold text-dark">Kelulusan</p>
+           <p class="text-xs text-gray-500">Unduh data kelulusan</p>
+          </div>
+         </div></button>
+       </div>
+      </div>
+     </main>
+    </div>
+   </div><!-- SISWA DASHBOARD -->
+   <div id="page-siswa" class="w-full hidden pt-20">
+    <div class="max-w-3xl mx-auto px-4 py-8">
+     <div class="flex items-center justify-between mb-8">
+      <h2 class="text-2xl font-bold text-dark">Portal Siswa</h2><button onclick="handleLogout()" class="px-4 py-2 bg-red-50 text-red-600 text-sm rounded-lg hover:bg-red-100 flex items-center gap-2"><i data-lucide="log-out" class="w-4 h-4"></i>Logout</button>
+     </div>
+     <div class="grid md:grid-cols-2 gap-6">
+      <div onclick="showSiswaTab('cek-nilai')" class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 cursor-pointer card-hover text-center">
+       <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="file-text" class="w-8 h-8 text-primary"></i>
+       </div>
+       <h3 class="text-lg font-bold text-dark">Cek Nilai Ujian</h3>
+       <p class="text-sm text-gray-500 mt-2">Lihat nilai ujian Anda</p>
+      </div>
+      <div onclick="showSiswaTab('cek-kelulusan')" class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 cursor-pointer card-hover text-center">
+       <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="award" class="w-8 h-8 text-green-600"></i>
+       </div>
+       <h3 class="text-lg font-bold text-dark">Cek Kelulusan</h3>
+       <p class="text-sm text-gray-500 mt-2">Lihat status kelulusan Anda</p>
+      </div>
+     </div><!-- Cek Nilai -->
+     <div id="siswa-cek-nilai" class="hidden mt-8">
+      <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+       <h3 class="text-xl font-bold text-dark mb-4">Cek Nilai Ujian</h3>
+       <form onsubmit="cekNilai(event)">
+        <div class="grid md:grid-cols-2 gap-4 mb-4">
+         <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1" for="sn-nama">Nama</label><input type="text" id="sn-nama" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+         </div>
+         <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1" for="sn-kelas">Kelas</label><input type="text" id="sn-kelas" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+         </div>
+         <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1" for="sn-nis">NIS</label><input type="text" id="sn-nis" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+         </div>
+         <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1" for="sn-nisn">NISN</label><input type="text" id="sn-nisn" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+         </div>
+        </div><button type="submit" class="w-full py-3 bg-primary text-white font-semibold rounded-lg">Cek Nilai</button>
+       </form>
+       <div id="hasil-nilai" class="hidden mt-6"></div>
+      </div>
+     </div><!-- Cek Kelulusan -->
+     <div id="siswa-cek-kelulusan" class="hidden mt-8">
+      <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+       <h3 class="text-xl font-bold text-dark mb-4">Cek Kelulusan</h3>
+       <form onsubmit="cekKelulusan(event)">
+        <div class="grid md:grid-cols-3 gap-4 mb-4">
+         <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1" for="sk-nama">Nama</label><input type="text" id="sk-nama" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+         </div>
+         <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1" for="sk-nis">NIS</label><input type="text" id="sk-nis" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+         </div>
+         <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1" for="sk-nisn">NISN</label><input type="text" id="sk-nisn" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+         </div>
+        </div><button type="submit" class="w-full py-3 bg-green-600 text-white font-semibold rounded-lg">Cek Kelulusan</button>
+       </form>
+       <div id="hasil-kelulusan" class="hidden mt-6"></div>
+      </div>
+     </div>
+    </div>
+   </div><!-- MODALS -->
+   <div id="modal-siswa" class="hidden modal-overlay" onclick="if(event.target===this)closeModal('modal-siswa')">
+    <div class="bg-white rounded-2xl p-6 w-full max-w-lg mx-4 max-h-[90%] overflow-y-auto">
+     <h3 class="text-xl font-bold text-dark mb-4">Tambah Siswa</h3>
+     <form onsubmit="addSiswa(event)">
+      <div class="space-y-3">
+       <div>
+        <label for="s-nama" class="block text-sm font-medium text-gray-700 mb-1">Nama</label><input type="text" id="s-nama" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+       <div>
+        <label for="s-jk" class="block text-sm font-medium text-gray-700 mb-1">Jenis Kelamin</label><select id="s-jk" class="w-full px-4 py-2 border rounded-lg text-sm" required><option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option></select>
+       </div>
+       <div>
+        <label for="s-jenjang" class="block text-sm font-medium text-gray-700 mb-1">Jenjang Pendidikan</label><select id="s-jenjang" class="w-full px-4 py-2 border rounded-lg text-sm" required><option value="">Pilih</option><option>SDLB</option><option>SMPLB</option><option>SMALB</option></select>
+       </div>
+       <div>
+        <label for="s-kelas" class="block text-sm font-medium text-gray-700 mb-1">Kelas</label><input type="text" id="s-kelas" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+       <div>
+        <label for="s-nis" class="block text-sm font-medium text-gray-700 mb-1">NIS</label><input type="text" id="s-nis" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+       <div>
+        <label for="s-nisn" class="block text-sm font-medium text-gray-700 mb-1">NISN</label><input type="text" id="s-nisn" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+       <div>
+        <label for="s-foto" class="block text-sm font-medium text-gray-700 mb-1">Upload Pas Foto</label><input type="file" id="s-foto" accept="image/*" class="w-full px-4 py-2 border rounded-lg text-sm">
+       </div>
+      </div>
+      <div class="flex gap-3 mt-6"><button type="button" onclick="closeModal('modal-siswa')" class="flex-1 py-2 border border-gray-300 rounded-lg text-sm">Batal</button> <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-medium">Simpan</button>
+      </div>
+     </form>
+    </div>
+   </div>
+   <div id="modal-guru" class="hidden modal-overlay" onclick="if(event.target===this)closeModal('modal-guru')">
+    <div class="bg-white rounded-2xl p-6 w-full max-w-lg mx-4">
+     <h3 class="text-xl font-bold text-dark mb-4">Tambah Guru</h3>
+     <form onsubmit="addGuru(event)">
+      <div class="space-y-3">
+       <div>
+        <label for="g-nama" class="block text-sm font-medium text-gray-700 mb-1">Nama Guru</label><input type="text" id="g-nama" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+       <div>
+        <label for="g-mapel" class="block text-sm font-medium text-gray-700 mb-1">Mata Pelajaran</label><input type="text" id="g-mapel" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+      </div>
+      <div class="flex gap-3 mt-6"><button type="button" onclick="closeModal('modal-guru')" class="flex-1 py-2 border border-gray-300 rounded-lg text-sm">Batal</button> <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-medium">Simpan</button>
+      </div>
+     </form>
+    </div>
+   </div>
+   <div id="modal-nilai" class="hidden modal-overlay" onclick="if(event.target===this)closeModal('modal-nilai')">
+    <div class="bg-white rounded-2xl p-6 w-full max-w-lg mx-4">
+     <h3 class="text-xl font-bold text-dark mb-4">Tambah Nilai</h3>
+     <form onsubmit="addNilai(event)">
+      <div class="space-y-3">
+       <div>
+        <label for="n-nama" class="block text-sm font-medium text-gray-700 mb-1">Nama Siswa</label><input type="text" id="n-nama" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+       <div>
+        <label for="n-mapel" class="block text-sm font-medium text-gray-700 mb-1">Mata Pelajaran</label><input type="text" id="n-mapel" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+       <div>
+        <label for="n-kelas" class="block text-sm font-medium text-gray-700 mb-1">Kelas</label><input type="text" id="n-kelas" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+       <div>
+        <label for="n-nisn" class="block text-sm font-medium text-gray-700 mb-1">NISN</label><input type="text" id="n-nisn" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+       <div>
+        <label for="n-nilai" class="block text-sm font-medium text-gray-700 mb-1">Nilai</label><input type="number" id="n-nilai" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+      </div>
+      <div class="flex gap-3 mt-6"><button type="button" onclick="closeModal('modal-nilai')" class="flex-1 py-2 border border-gray-300 rounded-lg text-sm">Batal</button> <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-medium">Simpan</button>
+      </div>
+     </form>
+    </div>
+   </div>
+   <div id="modal-kelulusan" class="hidden modal-overlay" onclick="if(event.target===this)closeModal('modal-kelulusan')">
+    <div class="bg-white rounded-2xl p-6 w-full max-w-lg mx-4 max-h-[90%] overflow-y-auto">
+     <h3 class="text-xl font-bold text-dark mb-4">Tambah Data Kelulusan</h3>
+     <form onsubmit="addKelulusan(event)">
+      <div class="space-y-3">
+       <div>
+        <label for="k-nama" class="block text-sm font-medium text-gray-700 mb-1">Nama</label><input type="text" id="k-nama" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+       <div>
+        <label for="k-jk" class="block text-sm font-medium text-gray-700 mb-1">Jenis Kelamin</label><select id="k-jk" class="w-full px-4 py-2 border rounded-lg text-sm" required><option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option></select>
+       </div>
+       <div>
+        <label for="k-jenjang" class="block text-sm font-medium text-gray-700 mb-1">Jenjang Pendidikan</label><select id="k-jenjang" class="w-full px-4 py-2 border rounded-lg text-sm" required><option value="">Pilih</option><option>SDLB</option><option>SMPLB</option><option>SMALB</option></select>
+       </div>
+       <div>
+        <label for="k-kekhususan" class="block text-sm font-medium text-gray-700 mb-1">Jenis Kekhususan</label><input type="text" id="k-kekhususan" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+       <div>
+        <label for="k-nis" class="block text-sm font-medium text-gray-700 mb-1">NIS</label><input type="text" id="k-nis" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+       <div>
+        <label for="k-nisn" class="block text-sm font-medium text-gray-700 mb-1">NISN</label><input type="text" id="k-nisn" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+       <div>
+        <label for="k-foto" class="block text-sm font-medium text-gray-700 mb-1">Upload Foto Siswa</label><input type="file" id="k-foto" accept="image/*" class="w-full px-4 py-2 border rounded-lg text-sm">
+       </div>
+       <div>
+        <label for="k-status" class="block text-sm font-medium text-gray-700 mb-1">Status Kelulusan</label><select id="k-status" class="w-full px-4 py-2 border rounded-lg text-sm" required><option value="">Pilih</option><option value="LULUS">LULUS</option><option value="TIDAK LULUS">TIDAK LULUS</option></select>
+       </div>
+      </div>
+      <div class="flex gap-3 mt-6"><button type="button" onclick="closeModal('modal-kelulusan')" class="flex-1 py-2 border border-gray-300 rounded-lg text-sm">Batal</button> <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-medium">Simpan</button>
+      </div>
+     </form>
+    </div>
+   </div>
+   <div id="modal-akun" class="hidden modal-overlay" onclick="if(event.target===this)closeModal('modal-akun')">
+    <div class="bg-white rounded-2xl p-6 w-full max-w-lg mx-4">
+     <h3 class="text-xl font-bold text-dark mb-4">Buat Akun Siswa</h3>
+     <form onsubmit="addAkun(event)">
+      <div class="space-y-3">
+       <div>
+        <label for="a-nama" class="block text-sm font-medium text-gray-700 mb-1">Nama Siswa</label><input type="text" id="a-nama" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+       <div>
+        <label for="a-user" class="block text-sm font-medium text-gray-700 mb-1">Username</label><input type="text" id="a-user" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+       <div>
+        <label for="a-pin" class="block text-sm font-medium text-gray-700 mb-1">PIN</label><input type="text" id="a-pin" class="w-full px-4 py-2 border rounded-lg text-sm" required>
+       </div>
+      </div>
+      <div class="flex gap-3 mt-6"><button type="button" onclick="closeModal('modal-akun')" class="flex-1 py-2 border border-gray-300 rounded-lg text-sm">Batal</button> <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-medium">Simpan</button>
+      </div>
+     </form>
+    </div>
+   </div>
+  </div>
+  <script>
+// State
+let allData = [];
+let currentUser = null;
+let fotoCache = {}; // store photos in memory (can't persist binary in Data SDK)
+
+// Element SDK init
+const defaultConfig = {
+  school_name: 'SLB ABCD BUDI UTAMA',
+  tagline: 'Unggul dalam Prestasi, Teguh Berbudaya, Berkarakter dan Berakhlak Mulia',
+  background_color: '#1a237e',
+  surface_color: '#f8fafc',
+  text_color: '#1a237e',
+  primary_color: '#1e88e5',
+  accent_color: '#f9a825',
+  font_family: 'Playfair Display',
+  font_size: 16
+};
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => {
+    document.querySelectorAll('.font-display').forEach(el => {
+      el.style.fontFamily = `${config.font_family || defaultConfig.font_family}, serif`;
+    });
+  },
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+      { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+      { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+      { get: () => config.primary_color || defaultConfig.primary_color, set: (v) => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); } },
+      { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } }
+    ],
+    borderables: [],
+    fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+    fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ['school_name', config.school_name || defaultConfig.school_name],
+    ['tagline', config.tagline || defaultConfig.tagline]
+  ])
+});
+
+// Data SDK
+const dataHandler = {
+  onDataChanged(data) {
+    allData = data;
+    updateDashboard();
+  }
+};
+
+(async () => {
+  const r = await window.dataSdk.init(dataHandler);
+  if (!r.isOk) console.error('Data SDK init failed');
+})();
+
+// Navigation
+function showPage(page) {
+  document.querySelectorAll('[id^="page-"]').forEach(el => el.classList.add('hidden'));
+  document.getElementById('page-' + page).classList.remove('hidden');
+  if (page === 'admin') { showAdminTab('dashboard'); lucide.createIcons(); }
+  if (page === 'siswa') lucide.createIcons();
+  window.scrollTo(0, 0);
+}
+
+function toggleMobile() {
+  document.getElementById('mobile-menu').classList.toggle('hidden');
+}
+
+function showModal(id) { document.getElementById(id).classList.remove('hidden'); }
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+function showAdminTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach(el => el.classList.add('hidden'));
+  document.getElementById('tab-' + tab).classList.remove('hidden');
+  document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+  document.querySelector(`[data-tab="${tab}"]`)?.classList.add('active');
+  if (tab === 'siswa') renderSiswa();
+  if (tab === 'guru') renderGuru();
+  if (tab === 'nilai') renderNilai();
+  if (tab === 'kelulusan') renderKelulusan();
+  if (tab === 'akun-siswa') renderAkun();
+  lucide.createIcons();
+}
+
+function showSiswaTab(tab) {
+  document.getElementById('siswa-cek-nilai').classList.toggle('hidden', tab !== 'cek-nilai');
+  document.getElementById('siswa-cek-kelulusan').classList.toggle('hidden', tab !== 'cek-kelulusan');
+}
+
+// Login
+function handleLogin(e) {
+  e.preventDefault();
+  const user = document.getElementById('login-user').value.trim();
+  const pin = document.getElementById('login-pin').value.trim();
+  const errEl = document.getElementById('login-error');
+
+  // Built-in admin
+  if (user === 'admin1' && pin === '2211') {
+    currentUser = { role: 'admin' };
+    errEl.classList.add('hidden');
+    showPage('admin');
+    return;
+  }
+  // Built-in siswa
+  if (user === 'siswa' && pin === '0011') {
+    currentUser = { role: 'siswa', username: 'siswa' };
+    errEl.classList.add('hidden');
+    showPage('siswa');
+    return;
+  }
+  // Check dynamic student accounts
+  const akun = allData.find(d => d.type === 'akun' && d.username === user && d.pin === pin);
+  if (akun) {
+    currentUser = { role: 'siswa', username: akun.username, nama: akun.nama };
+    errEl.classList.add('hidden');
+    showPage('siswa');
+    return;
+  }
+  errEl.textContent = 'Username atau PIN salah!';
+  errEl.classList.remove('hidden');
+}
+
+function handleLogout() {
+  currentUser = null;
+  showPage('beranda');
+}
+
+// Dashboard stats
+function updateDashboard() {
+  const siswa = allData.filter(d => d.type === 'siswa');
+  const guru = allData.filter(d => d.type === 'guru');
+  const nilai = allData.filter(d => d.type === 'nilai');
+  const lulus = allData.filter(d => d.type === 'kelulusan');
+  const el = (id) => document.getElementById(id);
+  if (el('stat-siswa')) el('stat-siswa').textContent = siswa.length;
+  if (el('stat-guru')) el('stat-guru').textContent = guru.length;
+  if (el('stat-nilai')) el('stat-nilai').textContent = nilai.length;
+  if (el('stat-lulus')) el('stat-lulus').textContent = lulus.filter(d => d.lulus === 'LULUS').length;
+}
+
+// File to data URL helper
+function fileToDataURL(file) {
+  return new Promise((resolve) => {
+    if (!file) { resolve(''); return; }
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.readAsDataURL(file);
+  });
+}
+
+// Toast
+function showToast(msg, type='success') {
+  const t = document.createElement('div');
+  t.className = `toast toast-${type}`;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+// CRUD operations
+async function addSiswa(e) {
+  e.preventDefault();
+  if (allData.length >= 999) { showToast('Batas data tercapai (999)','error'); return; }
+  const fotoFile = document.getElementById('s-foto').files[0];
+  const fotoUrl = await fileToDataURL(fotoFile);
+  const nis = document.getElementById('s-nis').value.trim();
+  // Store photo in memory cache keyed by NIS
+  if (fotoUrl) fotoCache[nis] = fotoUrl;
+  const r = await window.dataSdk.create({
+    type: 'siswa', nama: document.getElementById('s-nama').value.trim(),
+    jenis_kelamin: document.getElementById('s-jk').value,
+    jenjang: document.getElementById('s-jenjang').value,
+    kelas: document.getElementById('s-kelas').value.trim(),
+    nis: nis, nisn: document.getElementById('s-nisn').value.trim(),
+    foto: fotoUrl ? 'cached' : ''
+  });
+  if (r.isOk) { showToast('Siswa berhasil ditambahkan'); closeModal('modal-siswa'); e.target.reset(); }
+  else showToast('Gagal menyimpan','error');
+}
+
+async function addGuru(e) {
+  e.preventDefault();
+  if (allData.length >= 999) { showToast('Batas data tercapai','error'); return; }
+  const r = await window.dataSdk.create({ type: 'guru', nama: document.getElementById('g-nama').value.trim(), mapel: document.getElementById('g-mapel').value.trim() });
+  if (r.isOk) { showToast('Guru berhasil ditambahkan'); closeModal('modal-guru'); e.target.reset(); }
+  else showToast('Gagal menyimpan','error');
+}
+
+async function addNilai(e) {
+  e.preventDefault();
+  if (allData.length >= 999) { showToast('Batas data tercapai','error'); return; }
+  const r = await window.dataSdk.create({ type: 'nilai', nama: document.getElementById('n-nama').value.trim(), mapel: document.getElementById('n-mapel').value.trim(), kelas: document.getElementById('n-kelas').value.trim(), nisn: document.getElementById('n-nisn').value.trim(), nilai: document.getElementById('n-nilai').value });
+  if (r.isOk) { showToast('Nilai berhasil ditambahkan'); closeModal('modal-nilai'); e.target.reset(); }
+  else showToast('Gagal menyimpan','error');
+}
+
+async function addKelulusan(e) {
+  e.preventDefault();
+  if (allData.length >= 999) { showToast('Batas data tercapai','error'); return; }
+  const fotoFile = document.getElementById('k-foto').files[0];
+  const fotoUrl = await fileToDataURL(fotoFile);
+  const nis = document.getElementById('k-nis').value.trim();
+  if (fotoUrl) fotoCache['lulus_' + nis] = fotoUrl;
+  const r = await window.dataSdk.create({ type: 'kelulusan', nama: document.getElementById('k-nama').value.trim(), jenis_kelamin: document.getElementById('k-jk').value, jenjang: document.getElementById('k-jenjang').value, kekhususan: document.getElementById('k-kekhususan').value.trim(), nis: nis, nisn: document.getElementById('k-nisn').value.trim(), foto: fotoUrl ? 'cached' : '', lulus: document.getElementById('k-status').value });
+  if (r.isOk) { showToast('Data kelulusan berhasil ditambahkan'); closeModal('modal-kelulusan'); e.target.reset(); }
+  else showToast('Gagal menyimpan','error');
+}
+
+async function addAkun(e) {
+  e.preventDefault();
+  if (allData.length >= 999) { showToast('Batas data tercapai','error'); return; }
+  const r = await window.dataSdk.create({ type: 'akun', nama: document.getElementById('a-nama').value.trim(), username: document.getElementById('a-user').value.trim(), pin: document.getElementById('a-pin').value.trim() });
+  if (r.isOk) { showToast('Akun siswa berhasil dibuat'); closeModal('modal-akun'); e.target.reset(); }
+  else showToast('Gagal menyimpan','error');
+}
+
+async function deleteRecord(id) {
+  const record = allData.find(d => d.__backendId === id);
+  if (!record) return;
+  const r = await window.dataSdk.delete(record);
+  if (r.isOk) showToast('Data berhasil dihapus');
+  else showToast('Gagal menghapus','error');
+}
+
+// Render tables
+function renderSiswa() {
+  const search = (document.getElementById('search-siswa')?.value || '').toLowerCase();
+  const data = allData.filter(d => d.type === 'siswa' && (!search || d.nama.toLowerCase().includes(search) || d.nis.includes(search) || d.nisn.includes(search)));
+  const tbody = document.getElementById('tbody-siswa');
+  tbody.innerHTML = data.length ? data.map(d => `<tr class="border-t"><td class="px-4 py-3"><div class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">${fotoCache[d.nis] ? `<img src="${fotoCache[d.nis]}" class="w-full h-full object-cover">` : '<div class="w-full h-full flex items-center justify-center text-gray-400 text-xs">📷</div>'}</div></td><td class="px-4 py-3 font-medium">${d.nama}</td><td class="px-4 py-3">${d.jenis_kelamin}</td><td class="px-4 py-3">${d.jenjang}</td><td class="px-4 py-3">${d.kelas}</td><td class="px-4 py-3">${d.nis}</td><td class="px-4 py-3">${d.nisn}</td><td class="px-4 py-3"><button onclick="deleteRecord('${d.__backendId}')" class="text-red-500 hover:text-red-700 text-xs">Hapus</button></td></tr>`).join('') : '<tr><td colspan="8" class="px-4 py-8 text-center text-gray-400">Belum ada data siswa</td></tr>';
+}
+
+function renderGuru() {
+  const data = allData.filter(d => d.type === 'guru');
+  document.getElementById('tbody-guru').innerHTML = data.length ? data.map(d => `<tr class="border-t"><td class="px-4 py-3 font-medium">${d.nama}</td><td class="px-4 py-3">${d.mapel}</td><td class="px-4 py-3"><button onclick="deleteRecord('${d.__backendId}')" class="text-red-500 hover:text-red-700 text-xs">Hapus</button></td></tr>`).join('') : '<tr><td colspan="3" class="px-4 py-8 text-center text-gray-400">Belum ada data guru</td></tr>';
+}
+
+function renderNilai() {
+  const data = allData.filter(d => d.type === 'nilai');
+  document.getElementById('tbody-nilai').innerHTML = data.length ? data.map(d => `<tr class="border-t"><td class="px-4 py-3 font-medium">${d.nama}</td><td class="px-4 py-3">${d.mapel}</td><td class="px-4 py-3">${d.kelas}</td><td class="px-4 py-3">${d.nisn}</td><td class="px-4 py-3 font-bold">${d.nilai}</td><td class="px-4 py-3"><button onclick="deleteRecord('${d.__backendId}')" class="text-red-500 hover:text-red-700 text-xs">Hapus</button></td></tr>`).join('') : '<tr><td colspan="6" class="px-4 py-8 text-center text-gray-400">Belum ada data nilai</td></tr>';
+}
+
+function renderKelulusan() {
+  const data = allData.filter(d => d.type === 'kelulusan');
+  document.getElementById('tbody-kelulusan').innerHTML = data.length ? data.map(d => `<tr class="border-t"><td class="px-4 py-3"><div class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">${fotoCache['lulus_'+d.nis] ? `<img src="${fotoCache['lulus_'+d.nis]}" class="w-full h-full object-cover">` : '<div class="w-full h-full flex items-center justify-center text-gray-400 text-xs">📷</div>'}</div></td><td class="px-4 py-3 font-medium">${d.nama}</td><td class="px-4 py-3">${d.jenis_kelamin}</td><td class="px-4 py-3">${d.jenjang}</td><td class="px-4 py-3">${d.kekhususan||'-'}</td><td class="px-4 py-3">${d.nis}</td><td class="px-4 py-3">${d.nisn}</td><td class="px-4 py-3"><span class="px-2 py-1 rounded text-xs font-bold ${d.lulus==='LULUS'?'bg-green-100 text-green-700':'bg-red-100 text-red-700'}">${d.lulus}</span></td><td class="px-4 py-3"><button onclick="deleteRecord('${d.__backendId}')" class="text-red-500 hover:text-red-700 text-xs">Hapus</button></td></tr>`).join('') : '<tr><td colspan="9" class="px-4 py-8 text-center text-gray-400">Belum ada data kelulusan</td></tr>';
+}
+
+function renderAkun() {
+  const data = allData.filter(d => d.type === 'akun');
+  document.getElementById('tbody-akun').innerHTML = data.length ? data.map(d => `<tr class="border-t"><td class="px-4 py-3 font-medium">${d.nama}</td><td class="px-4 py-3">${d.username}</td><td class="px-4 py-3">${d.pin}</td><td class="px-4 py-3"><button onclick="deleteRecord('${d.__backendId}')" class="text-red-500 hover:text-red-700 text-xs">Hapus</button></td></tr>`).join('') : '<tr><td colspan="4" class="px-4 py-8 text-center text-gray-400">Belum ada akun siswa</td></tr>';
+}
+
+// Siswa portal - cek nilai
+function cekNilai(e) {
+  e.preventDefault();
+  const nama = document.getElementById('sn-nama').value.trim().toLowerCase();
+  const kelas = document.getElementById('sn-kelas').value.trim().toLowerCase();
+  const nis = document.getElementById('sn-nis').value.trim();
+  const nisn = document.getElementById('sn-nisn').value.trim();
+  
+  // Find matching siswa first
+  const siswa = allData.find(d => d.type === 'siswa' && d.nama.toLowerCase() === nama && d.nis === nis && d.nisn === nisn);
+  if (!siswa) {
+    document.getElementById('hasil-nilai').innerHTML = '<div class="p-4 bg-red-50 text-red-600 rounded-lg">Data siswa tidak ditemukan. Pastikan nama, NIS, dan NISN sesuai.</div>';
+    document.getElementById('hasil-nilai').classList.remove('hidden');
+    return;
+  }
+  const nilaiList = allData.filter(d => d.type === 'nilai' && d.nisn === nisn);
+  if (!nilaiList.length) {
+    document.getElementById('hasil-nilai').innerHTML = '<div class="p-4 bg-yellow-50 text-yellow-700 rounded-lg">Belum ada data nilai untuk siswa ini.</div>';
+  } else {
+    document.getElementById('hasil-nilai').innerHTML = `<div class="bg-primary/5 rounded-xl p-4 border border-primary/10"><h4 class="font-bold text-dark mb-3">Hasil Nilai - ${siswa.nama}</h4><table class="w-full text-sm"><thead><tr class="border-b"><th class="py-2 text-left">Mapel</th><th class="py-2 text-left">Kelas</th><th class="py-2 text-left">Nilai</th></tr></thead><tbody>${nilaiList.map(n=>`<tr class="border-b"><td class="py-2">${n.mapel}</td><td class="py-2">${n.kelas}</td><td class="py-2 font-bold">${n.nilai}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  document.getElementById('hasil-nilai').classList.remove('hidden');
+}
+
+// Siswa portal - cek kelulusan
+function cekKelulusan(e) {
+  e.preventDefault();
+  const nama = document.getElementById('sk-nama').value.trim().toLowerCase();
+  const nis = document.getElementById('sk-nis').value.trim();
+  const nisn = document.getElementById('sk-nisn').value.trim();
+  
+  const data = allData.find(d => d.type === 'kelulusan' && d.nama.toLowerCase() === nama && d.nis === nis && d.nisn === nisn);
+  if (!data) {
+    document.getElementById('hasil-kelulusan').innerHTML = '<div class="p-4 bg-red-50 text-red-600 rounded-lg">Data tidak ditemukan. Pastikan nama, NIS, dan NISN sesuai.</div>';
+  } else {
+    const foto = fotoCache['lulus_' + data.nis];
+    document.getElementById('hasil-kelulusan').innerHTML = `
+      <div class="rounded-xl overflow-hidden border ${data.lulus==='LULUS'?'border-green-200 bg-green-50':'border-red-200 bg-red-50'} p-6 text-center">
+        ${foto ? `<img src="${foto}" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4 ${data.lulus==='LULUS'?'border-green-300':'border-red-300'}">` : '<div class="w-24 h-24 rounded-full mx-auto mb-4 bg-gray-200 flex items-center justify-center text-3xl">👤</div>'}
+        <h4 class="text-xl font-bold text-dark">${data.nama}</h4>
+        <p class="text-sm text-gray-600 mt-1">${data.jenjang} | ${data.kekhususan || '-'}</p>
+        <p class="text-sm text-gray-600">NIS: ${data.nis} | NISN: ${data.nisn}</p>
+        <div class="mt-4 inline-block px-6 py-3 rounded-full text-lg font-bold ${data.lulus==='LULUS'?'bg-green-600 text-white':'bg-red-600 text-white'}">${data.lulus==='LULUS'?'🎉 DINYATAKAN LULUS':'❌ TIDAK LULUS'}</div>
+      </div>`;
+  }
+  document.getElementById('hasil-kelulusan').classList.remove('hidden');
+}
+
+// PDF Download
+function downloadPDF(type) {
+  let content = '';
+  const title = 'SLB ABCD BUDI UTAMA';
+  
+  if (type === 'siswa') {
+    const data = allData.filter(d => d.type === 'siswa');
+    content = `${title}\nDATA SISWA\nTotal: ${data.length}\n\n` + data.map((d,i) => `${i+1}. ${d.nama} | ${d.jenis_kelamin} | ${d.jenjang} | Kelas ${d.kelas} | NIS: ${d.nis} | NISN: ${d.nisn}`).join('\n');
+  } else if (type === 'guru') {
+    const data = allData.filter(d => d.type === 'guru');
+    content = `${title}\nDATA GURU\nTotal: ${data.length}\n\n` + data.map((d,i) => `${i+1}. ${d.nama} - ${d.mapel}`).join('\n');
+  } else if (type === 'nilai') {
+    const data = allData.filter(d => d.type === 'nilai');
+    content = `${title}\nNILAI SISWA\nTotal: ${data.length}\n\n` + data.map((d,i) => `${i+1}. ${d.nama} | ${d.mapel} | Kelas ${d.kelas} | NISN: ${d.nisn} | Nilai: ${d.nilai}`).join('\n');
+  } else if (type === 'kelulusan') {
+    const data = allData.filter(d => d.type === 'kelulusan');
+    content = `${title}\nDATA KELULUSAN\nTotal Lulus: ${data.filter(d=>d.lulus==='LULUS').length}/${data.length}\n\n` + data.map((d,i) => `${i+1}. ${d.nama} | ${d.jenis_kelamin} | ${d.jenjang} | ${d.kekhususan} | NIS: ${d.nis} | NISN: ${d.nisn} | Status: ${d.lulus}`).join('\n');
+  }
+  
+  // Create downloadable text file (PDF generation requires external lib)
+  const blob = new Blob([content], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `data_${type}_slb.txt`; a.click();
+  URL.revokeObjectURL(url);
+  showToast('File berhasil diunduh');
+}
+
+// Init icons
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fc7c4eb255fbd94',t:'MTc3ODkwNzEwNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
